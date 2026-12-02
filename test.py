@@ -24,3 +24,5 @@ def launch_by_name(app_name):
 
 launch_by_name("discord")
 
+print('Testing stash')
+
