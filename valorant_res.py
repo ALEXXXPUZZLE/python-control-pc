@@ -2,7 +2,18 @@ import win32api
 import win32con
 import telebot
 from telebot import types
-bot = telebot.TeleBot('8234195477:AAEeXhjxepVyNRlfv8I6DhcGmS6yJ5LBtZQ')
+import os
+from dotenv import load_dotenv
+
+
+load_dotenv()
+
+
+TOKEN = os.getenv('BOT_TOKEN')
+if not TOKEN:
+    raise ValueError('BOT_TOKEN не найден в .env')
+
+bot = telebot.TeleBot(TOKEN)
 
 
 def set_resolution(width: int, height: int, bits_per_pel: int=32):
